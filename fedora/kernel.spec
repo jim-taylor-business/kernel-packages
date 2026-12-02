@@ -147,6 +147,7 @@ BuildRequires: wget
 BuildRequires: xmlto
 BuildRequires: xmlto, asciidoc, python3-sphinx, python3-sphinx_rtd_theme
 BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) bison flex xz-devel
+BuildRequires: zstd
 
 
 Requires: %{name}-core-%{rpmver} = %{kverstr}

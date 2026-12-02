@@ -349,6 +349,12 @@ jobs:
                   cd linux-${{ steps.version.outputs.tar_kver }}
                   make olddefconfig
 
+            - name: Sync zstd
+              if: steps.check-existing.outputs.exists != 'true'
+              run: |
+                  dnf -y upgrade zstd libzstd
+                  zstd --version   # fails here if CLI and library still disagree
+
             - name: Build
               if: steps.check-existing.outputs.exists != 'true'
               run: |
